@@ -1,32 +1,61 @@
 # donezo.py — To-Do List CLI
 
-A lightweight, beginner-friendly command-line to-do list manager in Python that persists your tasks in a local JSON file.
+![Python](https://img.shields.io/badge/Python-3.x-blue?logo=python&logoColor=white)
+![JSON](https://img.shields.io/badge/Storage-JSON-lightgrey)
 
-## What It Does
+A lightweight **command-line to-do list** in Python that actually remembers: tasks are saved to a local `tasks.json` file, so your list survives closing the program. Add tasks, tick them done, delete them — all from a simple numbered menu.
 
-`donezo.py` lets you manage your daily tasks directly from the terminal through an interactive menu. You can add tasks, view all pending and completed items, mark tasks as done, and delete tasks you no longer need.
+Part of my daily mini-project streak (Day 8) and the **1000 Projects** ladder — named under my group-wise brand system: Python tools get `.py`.
 
-## How to Run
+## ✨ Features
 
-Make sure you have Python 3 installed, then run from inside the project folder:
+- **Persistent tasks** — every change is written to `tasks.json` immediately; reopen tomorrow and your list is still there
+- **Full menu loop** — add, list, mark done, delete, exit — no command-line flags to memorise
+- **Status marks** — pending tasks show `[ ]`, finished ones show `[✓]`
+- **Crash-proof input** — a wrong task number gets a friendly error and a trip back to the menu, never a traceback
+- **Zero dependencies** — pure Python standard library (`json`), nothing to install
+
+## 🚀 How to Run
 
 ```bash
+git clone https://github.com/prasadkumar13/donezo.py.git
+cd donezo.py
 python todo.py
 ```
 
-## Menu Options
+## 🖥️ Example Session
 
-When you start `donezo.py`, it displays the welcome banner and loops through this menu until you exit:
+```
+=== donezo.py ===
+1. Add task
+2. List tasks
+3. Mark task done
+4. Delete task
+5. Exit
 
-1. **Add task** — Prompts for a task description and saves it as pending (`[ ]`).
-2. **List tasks** — Displays all tasks numbered with `[ ]` for pending or `[✓]` for done (or `No tasks yet.` if empty).
-3. **Mark task done** — Displays the list, asks for the task number, marks it `[✓]`, and saves.
-4. **Delete task** — Displays the list, asks for the task number, removes it, and saves.
-5. **Exit** — Closes the program.
+> 2
+1. [✓] Buy groceries
+2. [ ] Finish the mini-project streak
+```
 
-## How JSON Saving Works
+## ⚙️ How It Works
 
-- Tasks are stored in `tasks.json` in the same folder as `todo.py`.
-- Each task is saved as a JSON object with `"text"` (string) and `"done"` (boolean, starting as `false`).
-- If `tasks.json` does not exist on startup, `donezo.py` starts cleanly with an empty list (`[]`).
-- Every change (adding, marking done, or deleting) writes the updated list to `tasks.json` immediately so your tasks persist across runs.
+1. On start, `load_tasks()` reads `tasks.json` — or starts empty if the file doesn't exist yet
+2. Each menu action edits the in-memory list of `{"text": ..., "done": ...}` dicts
+3. `save_tasks()` writes the whole list back to `tasks.json` after every change
+
+That save/load cycle is the same idea behind every real app's database, in its smallest form.
+
+## 📁 Project Structure
+
+```
+├── todo.py       # Menu loop + add / list / done / delete logic
+└── tasks.json    # Your saved tasks (created automatically)
+```
+
+## 👨‍💻 Author
+
+**Prasad Kumar Pradhan** — CSE (AI & ML) undergraduate at GITA Autonomous College, Bhubaneswar.
+
+- GitHub: [@prasadkumar13](https://github.com/prasadkumar13)
+- LinkedIn: [prasad-kumar](https://www.linkedin.com/in/prasad-kumar-b47bb7378)
